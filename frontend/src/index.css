@@ -1,0 +1,70 @@
+:root {
+  /* Light Theme (Default) */
+  --amber-primary: #f59e0b;
+  --amber-accent: #fbbf24;
+  --amber-bg: #fffcf0;
+  --amber-text: #451a03;
+  --amber-glow: rgba(245, 158, 11, 0.4);
+  --chat-bg: #ffffff;
+  --sidebar-bg: rgba(255, 252, 240, 0.4);
+  --msg-me-bg: #f59e0b;
+  --msg-other-bg: #fffbf5;
+  --border-color: rgba(251, 191, 36, 0.15);
+}
+
+[data-theme='dark'] {
+  --amber-primary: #fbbf24;
+  --amber-accent: #f59e0b;
+  --amber-bg: #12100e;
+  --amber-text: #fef3c7;
+  --amber-glow: rgba(251, 191, 36, 0.2);
+  --chat-bg: #0d0b0a;
+  --sidebar-bg: rgba(18, 16, 14, 0.8);
+  --msg-me-bg: #d97706;
+  --msg-other-bg: #1c1917;
+  --border-color: rgba(251, 191, 36, 0.08);
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[var(--amber-bg)] text-[var(--amber-text)] transition-colors duration-300 font-sans antialiased m-0 p-0 overflow-hidden;
+  }
+  
+  input, textarea, button {
+    font-family: inherit;
+    color: inherit;
+  }
+}
+
+@layer components {
+  .shadow-glow-primary {
+    box-shadow: 0 0 20px var(--amber-glow);
+  }
+  
+  .shadow-glow-accent {
+    box-shadow: 0 0 30px rgba(251, 191, 36, 0.15);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--amber-accent);
+  border-radius: 10px;
+  opacity: 0.3 !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--amber-primary);
+}
